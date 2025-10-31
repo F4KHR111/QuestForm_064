@@ -65,7 +65,44 @@ fun FormulirPendaftaran() {
                     )
 
                 }
-                
+                // Jenis Kelamin
+                Text(
+                    text = stringResource(R.string.label_jenis_kelamin).uppercase(),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = jenisKelamin == "Laki-laki",
+                            onClick = { jenisKelamin = "Laki-laki" }
+                        )
+                        Text(
+                            text = stringResource(R.string.opsi_laki),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = jenisKelamin == "Perempuan",
+                            onClick = { jenisKelamin = "Perempuan" }
+                        )
+                        Text(
+                            text = stringResource(R.string.opsi_perempuan),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+                }
             }
         }
     }
