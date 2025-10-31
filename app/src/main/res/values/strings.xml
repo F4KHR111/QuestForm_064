@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">FormulirPendaftaran</string>
+    <string name="app_name">Formulir Pendaftaran</string>
+    <string name="judul_form">Formulir Pendaftaran</string>
 </resources>
