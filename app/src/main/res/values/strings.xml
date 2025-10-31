@@ -7,4 +7,11 @@
     <string name="label_jenis_kelamin">Jenis Kelamin</string>
     <string name="label_status">Status Perkawinan</string>
     <string name="label_alamat">Alamat</string>
+
+    <string name="opsi_laki">Laki-laki</string>
+    <string name="opsi_perempuan">Perempuan</string>
+    <string name="opsi_janda">Janda</string>
+    <string name="opsi_lajang">Lajang</string>
+    <string name="opsi_duda">Duda</string>
+    
 </resources>
