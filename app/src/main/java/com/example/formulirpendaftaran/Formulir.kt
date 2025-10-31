@@ -103,6 +103,50 @@ fun FormulirPendaftaran() {
                         )
                     }
                 }
+
+                // Status Perkawinan
+                Text(
+                    text = stringResource(R.string.label_status).uppercase(),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+
+                Column(modifier = Modifier.padding(bottom = 16.dp)) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = statusPerkawinan == "Janda",
+                            onClick = { statusPerkawinan = "Janda" }
+                        )
+                        Text(
+                            text = stringResource(R.string.opsi_janda),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = statusPerkawinan == "Lajang",
+                            onClick = { statusPerkawinan = "Lajang" }
+                        )
+                        Text(
+                            text = stringResource(R.string.opsi_lajang),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = statusPerkawinan == "Duda",
+                            onClick = { statusPerkawinan = "Duda" }
+                        )
+                        Text(
+                            text = stringResource(R.string.opsi_duda),
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+                }
+
             }
         }
     }
