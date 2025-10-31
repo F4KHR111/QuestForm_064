@@ -3,9 +3,7 @@ package com.example.formulirpendaftaran
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import com.example.formulirpendaftaran.ui.theme.FormulirPendaftaran
+import com.example.formulirpendaftaran.ui.theme.FormulirPendaftaranScreen
 import com.example.formulirpendaftaran.ui.theme.FormulirPendaftaranTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,9 +11,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             FormulirPendaftaranTheme {
-                Surface {
-                    FormulirPendaftaran()
-                }
+                FormulirPendaftaranScreen()
             }
         }
     }

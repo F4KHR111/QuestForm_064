@@ -1,10 +1,14 @@
-package com.example.formulirpendaftaran
+package com.example.formulirpendaftaran.ui.theme
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -12,12 +16,12 @@ import androidx.compose.ui.unit.sp
 import com.example.formulirpendaftaran.R
 
 @Composable
-fun FormulirPendaftaran() {
+fun FormulirPendaftaranScreen() {
     var nama by remember { mutableStateOf("") }
     var jenisKelamin by remember { mutableStateOf("") }
     var statusPerkawinan by remember { mutableStateOf("") }
     var alamat by remember { mutableStateOf("") }
-    var showDialog by remember { mutableStateOf(false) }
+    var isSubmitted by remember { mutableStateOf(false) }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -26,6 +30,7 @@ fun FormulirPendaftaran() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp)
         ) {
             // Header
@@ -63,7 +68,8 @@ fun FormulirPendaftaran() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 16.dp),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(8.dp),
+                        singleLine = true
                     )
 
                     // Jenis Kelamin
@@ -74,13 +80,15 @@ fun FormulirPendaftaran() {
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
 
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 16.dp),
-                        horizontalArrangement = Arrangement.Start
+                            .padding(bottom = 16.dp)
                     ) {
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             RadioButton(
                                 selected = jenisKelamin == "Laki-laki",
                                 onClick = { jenisKelamin = "Laki-laki" }
@@ -91,9 +99,10 @@ fun FormulirPendaftaran() {
                             )
                         }
 
-                        Spacer(modifier = Modifier.width(16.dp))
-
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             RadioButton(
                                 selected = jenisKelamin == "Perempuan",
                                 onClick = { jenisKelamin = "Perempuan" }
@@ -114,7 +123,10 @@ fun FormulirPendaftaran() {
                     )
 
                     Column(modifier = Modifier.padding(bottom = 16.dp)) {
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             RadioButton(
                                 selected = statusPerkawinan == "Janda",
                                 onClick = { statusPerkawinan = "Janda" }
@@ -125,7 +137,10 @@ fun FormulirPendaftaran() {
                             )
                         }
 
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             RadioButton(
                                 selected = statusPerkawinan == "Lajang",
                                 onClick = { statusPerkawinan = "Lajang" }
@@ -136,7 +151,10 @@ fun FormulirPendaftaran() {
                             )
                         }
 
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             RadioButton(
                                 selected = statusPerkawinan == "Duda",
                                 onClick = { statusPerkawinan = "Duda" }
@@ -163,7 +181,8 @@ fun FormulirPendaftaran() {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 16.dp),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(8.dp),
+                        minLines = 2
                     )
 
                     // Submit Button
@@ -171,7 +190,7 @@ fun FormulirPendaftaran() {
                         onClick = {
                             if (nama.isNotEmpty() && jenisKelamin.isNotEmpty() &&
                                 statusPerkawinan.isNotEmpty() && alamat.isNotEmpty()) {
-                                showDialog = true
+                                isSubmitted = true
                             }
                         },
                         modifier = Modifier
@@ -189,32 +208,50 @@ fun FormulirPendaftaran() {
                     }
                 }
             }
-        }
-    }
 
-    // Dialog Result
-    if (showDialog) {
-        AlertDialog(
-            onDismissRequest = { showDialog = false },
-            title = {
-                Text(text = stringResource(R.string.judul_form))
-            },
-            text = {
-                Column {
-                    Text("${stringResource(R.string.hasil_nama)} $nama")
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("${stringResource(R.string.hasil_gender)} $jenisKelamin")
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("${stringResource(R.string.hasil_status)} $statusPerkawinan")
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("${stringResource(R.string.hasil_alamat)} $alamat")
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showDialog = false }) {
-                    Text("OK")
+            // Result Card - Muncul di bawah setelah submit
+            if (isSubmitted) {
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF1E1E1E)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text(
+                            text = "${stringResource(R.string.hasil_nama)} $nama",
+                            fontSize = 14.sp,
+                            color = Color.White,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+
+                        Text(
+                            text = "${stringResource(R.string.hasil_gender)} $jenisKelamin",
+                            fontSize = 14.sp,
+                            color = Color.White,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+
+                        Text(
+                            text = "${stringResource(R.string.hasil_status)} $statusPerkawinan",
+                            fontSize = 14.sp,
+                            color = Color.White,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+
+                        Text(
+                            text = "${stringResource(R.string.hasil_alamat)} $alamat",
+                            fontSize = 14.sp,
+                            color = Color.White
+                        )
+                    }
                 }
             }
-        )
+        }
     }
 }
