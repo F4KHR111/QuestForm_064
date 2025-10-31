@@ -146,7 +146,45 @@ fun FormulirPendaftaran() {
                         )
                     }
                 }
+                // Alamat
+                Text(
+                    text = stringResource(R.string.label_alamat).uppercase(),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
 
+                OutlinedTextField(
+                    value = alamat,
+                    onValueChange = { alamat = it },
+                    placeholder = { Text("Alamat") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    shape = RoundedCornerShape(8.dp)
+                )
+
+                // Submit Button
+                Button(
+                    onClick = {
+                        if (nama.isNotEmpty() && jenisKelamin.isNotEmpty() &&
+                            statusPerkawinan.isNotEmpty() && alamat.isNotEmpty()) {
+                            showDialog = true
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
+                ) {
+                    Text(
+                        text = stringResource(R.string.submit),
+                        fontSize = 16.sp
+                    )
+                }
             }
         }
     }
