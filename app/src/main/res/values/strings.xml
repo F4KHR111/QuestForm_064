@@ -16,4 +16,8 @@
 
     <string name="submit">Submit</string>
 
+    <string name="hasil_nama">Nama:</string>
+    <string name="hasil_gender">Jenis Kelamin:</string>
+    <string name="hasil_status">Status:</string>
+    <string name="hasil_alamat">Alamat:</string>
 </resources>
