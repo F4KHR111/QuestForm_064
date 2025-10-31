@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">Formulir Pendaftaran</string>
+
     <string name="judul_form">Formulir Pendaftaran</string>
+
+    <string name="label_nama">Nama Lengkap</string>
+    <string name="label_jenis_kelamin">Jenis Kelamin</string>
+    <string name="label_status">Status Perkawinan</string>
+    <string name="label_alamat">Alamat</string>
 </resources>
