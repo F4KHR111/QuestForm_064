@@ -13,5 +13,7 @@
     <string name="opsi_janda">Janda</string>
     <string name="opsi_lajang">Lajang</string>
     <string name="opsi_duda">Duda</string>
-    
+
+    <string name="submit">Submit</string>
+
 </resources>
